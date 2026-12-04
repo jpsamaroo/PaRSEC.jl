@@ -1,7 +1,25 @@
 [general]
 library_name = "libparsec"
-output_file_path = "../src/LibPaRSEC.jl"
+output_file_path = "../src/bindings/LibPaRSEC.jl"   # replaced by generator.jl with a per-version name
 module_name = "LibPaRSEC"
 jll_pkg_name = "PaRSEC_jll"
 export_symbol_prefixes = ["parsec_", "PARSEC_", "PASSED_BY_REF"]
 prologue_file_path = "prologue.jl"
+
+# Only PaRSEC's own headers are translated. Declarations from `-isystem` directories
+# (libc, MPI, hwloc, CUDA; see generator.jl) are emitted only when a PaRSEC declaration
+# depends on them, and generator.jl adds the MPI, hwloc and CUDA ones to this list at
+# run time, because prologue.jl defines them.
+is_local_header_only = true
+
+output_ignorelist = [
+    # facts about the machine PaRSEC was built on, not about its API
+    "^CMAKE_PARSEC_C_(COMPILER|FLAGS|INCLUDES)$",
+    "^PARSEC_INSTALL_PREFIX$",
+    "^PARSEC_COMPILE_DATE$",
+    "^PARSEC_GIT_DIRTY$",
+    # expands to MPI_LONG_DOUBLE, which MPI.jl does not define for every MPI ABI
+    "^parsec_datatype_long_double_t$",
+    # parsec_hwloc.h (PaRSEC >= 4.1) aliases hwloc functions, which are not part of this binding
+    "^HWLOC_[A-Z_]+$",
+]

@@ -8,6 +8,24 @@ Libdl = "8f399da3-3557-5675-b5ff-fb832c97cbdb"
 MPI = "da04e1cc-30fd-572f-bb4f-1f8673147195"
 PaRSEC_jll = "ddb48668-ddf3-513c-9a2f-ac24120d5a40"
 
+[weakdeps]
+CUDA = "052768ef-5323-5732-b1bb-66c8b64840ba"
+
+[extensions]
+PaRSECCUDAExt = "CUDA"
+
 [compat]
-CEnum = "0.5.0"
-Libdl = "1.11.0"
+CEnum = "0.5"
+CUDA = "6.5"
+Libdl = "1.10"
+MPI = "0.20"
+PaRSEC_jll = "=4.0.2411, =4.1.0"
+julia = "1.10"
+
+[extras]
+LinearAlgebra = "37e2e46d-f89d-539d-b4ee-838fcccc9c8e"
+Random = "9a3f8284-a2c9-5f02-9a11-845980a1fd5c"
+Test = "8dfed614-e22c-5e08-85e1-65c5234f0b40"
+
+[targets]
+test = ["Test", "LinearAlgebra", "Random"]
